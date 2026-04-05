@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="container">
+      <span>✓ Free Shipping On All Orders Over $50</span>
+      <div class="top-links">
+        <span>Eng <i class="fas fa-chevron-down"></i></span>
+        <a href="#">Faqs</a>
+        <a href="#">Need Help</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main bar -->
+  <div class="main-bar">
+    <div class="container">
+      <div class="logo" onclick="showPage('home')">
+        <div class="logo-icon"><i class="fas fa-box"></i></div>
+        <span>Comforty</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search here...">
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="actions">
+        <!-- Cart -->
+        <div class="cart-wrap" onclick="showPage('cart')">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+        <!-- Like -->
+        <div class="like-wrap">
+          <i class="fas fa-heart" id="likeIcon"></i>
+          <span id="likeCount">0</span>
+        </div>
+        <!-- User -->
+        <a href="#"><i class="fas fa-user"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav bar -->
+  <div class="nav-bar">
+    <div class="container">
+      <div class="categories-btn">
+        <i class="fas fa-bars"></i> All Categories
+      </div>
+      <nav>
+        <a href="#" class="active" onclick="return navClick(this,'home')">Home</a>
+        <a href="#" onclick="return navClick(this,'shop')">Shop</a>
+        <a href="#" onclick="return navClick(this,'product')">Product</a>
+        <a href="#">Pages</a>
+        <a href="#">About</a>
+      </nav>
+      <div class="contact">Contact: <strong>(808) 555-0111</strong></div>
+    </div>
+  </div>
+
+</header>
+
+<main>
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <div id="homePage" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-tag">Welcome to chairy</p>
+          <h1>Best Furniture Collection For Your Interior.</h1>
+          <a href="#" class="btn-primary" onclick="return navClick(document.querySelector('[data-page=shop]'),'shop')">
+            Shop Now <i class="fas fa-arrow-right"></i>
+          </a>
+          <div class="hero-arrows">
+            <button class="arrow-btn">&#8592;</button>
+            <button class="arrow-btn">&#8594;</button>
+          </div>
+          <div class="hero-dots">
+            <span class="dot"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="circle-bg"></div>
+          <div class="hero-chair-img">
+            <img src="./Product Image.png" alt="Hero Chair">
+          </div>
+          <div class="discount-badge">
+            <span class="pct">54%</span>
+            <span class="lbl">Discount</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature">
+            <i class="fas fa-box"></i>
+            <div><h4>Discount</h4><p>Every week new sales</p></div>
+          </div>
+          <div class="feature">
+            <i class="fas fa-truck"></i>
+            <div><h4>Free Delivery</h4><p>100% Free for all orders</p></div>
+          </div>
+          <div class="feature">
+            <i class="fas fa-headphones"></i>
+            <div><h4>Support 24/7</h4><p>We care your experience</p></div>
+          </div>
+          <div class="feature">
+            <i class="fas fa-shield-alt"></i>
+            <div><h4>Secure Payment</h4><p>100% Secure Method</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands -->
+    <section class="brands">
+      <div class="container">
+        <img src="./Logo (2).png" alt="Zapier">
+        <img src="./Logo (3).png" alt="Pipedrive">
+        <img src="./Logo (4).png" alt="CIB Bank">
+        <img src="./Logo (5).png" alt="Logo">
+        <img src="./Logo (6).png" alt="Burnt Toast">
+        <img src="./Logo (7).png" alt="PandaDoc">
+        <img src="./Logo (8).png" alt="Moz">
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Products</h2>
+          <span class="see-all" onclick="showPage('shop')">See All &rarr;</span>
+        </div>
+        <div class="products-grid">
+
+          <div class="product-card" onclick="openProduct(0)">
+            <div class="product-badge new">New</div>
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)">
+              <i class="far fa-heart"></i>
+            </button>
+            <div class="product-image">
+              <img src="./Image (20).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(0)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(1)">
+            <div class="product-badge sale">Sales</div>
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)">
+              <i class="far fa-heart"></i>
+            </button>
+            <div class="product-image" style="background:#fce4ec">
+              <img src="./Image (21).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div><span class="product-price">$20</span><span class="product-price-old">$30</span></div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(1)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(2)">
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)">
+              <i class="far fa-heart"></i>
+            </button>
+            <div class="product-image" style="background:#fff3e0">
+              <img src="./Image (22).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(2)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(3)">
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)">
+              <i class="far fa-heart"></i>
+            </button>
+            <div class="product-image" style="background:#f5f0eb">
+              <img src="./Image (23).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(3)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Categories -->
+    <section class="categories-section">
+      <div class="container">
+        <h2>Top Categories</h2>
+        <div class="categories-grid">
+
+          <div class="cat-card">
+            <img src="./Image (24).png" alt="Wing Chair">
+            <div class="cat-overlay"><h3>Wing Chair</h3><p>3,584 Products</p></div>
+          </div>
+
+          <div class="cat-card">
+            <img src="./Image (25).png" alt="Wooden Chair">
+            <div class="cat-overlay"><h3>Wooden Chair</h3><p>157 Products</p></div>
+          </div>
+
+          <div class="cat-card">
+            <img src="./Image (26).png" alt="Desk Chair">
+            <div class="cat-overlay"><h3>Desk Chair</h3><p>154 Products</p></div>
+          </div>
+
+          <div class="cat-card">
+            <img src="./Image (27).png" alt="Park Bench">
+            <div class="cat-overlay"><h3>Park Bench</h3><p>259 Products</p></div>
+          </div>
+
+          <div class="cat-card">
+            <img src="./Image (28).png" alt="Lounge Chair">
+            <div class="cat-overlay"><h3>Lounge Chair</h3><p>98 Products</p></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Products -->
+    <section class="products-section white-bg">
+      <div class="container">
+        <div class="tabs-center">
+          <h2>Our Products</h2>
+          <div class="product-tabs">
+            <button class="tab-btn active" onclick="setTab(this)">All</button>
+            <button class="tab-btn" onclick="setTab(this)">Newest</button>
+            <button class="tab-btn" onclick="setTab(this)">Trending</button>
+            <button class="tab-btn" onclick="setTab(this)">Best Sellers</button>
+            <button class="tab-btn" onclick="setTab(this)">Featured</button>
+          </div>
+        </div>
+        <div class="products-grid">
+
+          <div class="product-card" onclick="openProduct(0)">
+            <div class="product-badge new">New</div>
+            <div class="product-image">
+              <img src="./Image (20).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(0)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(1)">
+            <div class="product-badge sale">Sales</div>
+            <div class="product-image" style="background:#fce4ec">
+              <img src="./Image (21).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div><span class="product-price">$20</span><span class="product-price-old">$30</span></div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(1)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(2)">
+            <div class="product-image" style="background:#fff3e0">
+              <img src="./Image (22).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(2)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(3)">
+            <div class="product-image" style="background:#f5f0eb">
+              <img src="./Image (23).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(3)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(4)">
+            <div class="product-badge new">New</div>
+            <div class="product-image">
+              <img src="./Image (29).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(4)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(5)">
+            <div class="product-badge sale">Sales</div>
+            <div class="product-image" style="background:#f0f4f8">
+              <img src="./Image (30).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div><span class="product-price">$20</span><span class="product-price-old">$40</span></div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(5)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(6)">
+            <div class="product-image" style="background:#e8f4f2">
+              <img src="./Image (31).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(6)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(0)">
+            <div class="product-image" style="background:#f5f0eb">
+              <img src="./Image (20).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(0)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <div class="container">
+        <h2>What Client Says About Us</h2>
+        <div class="testimonials-wrapper">
+
+          <div class="testimonial-card">
+            <p class="testimonial-text">"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sit amet mi nec massa tincidunt blandit et eu sem. Maecenas laoreet ultrices diam dignissim posuere. Aenean ultrices dui at ipsum sagittis, pharetra lacinia dui faucibus. In ac bibendum ex. Aenean dolor massa, euismod sit amet suscipit et"</p>
+            <div class="testimonial-author">
+              <img src="./Image (32).png" alt="Kristin Watson" class="author-avatar">
+              <div>
+                <div class="author-name">Kristin Watson</div>
+                <div class="author-role">Fashion Designer</div>
+              </div>
+            </div>
+            <div class="quote-icon">"</div>
+          </div>
+
+          <div class="testimonial-card">
+            <p class="testimonial-text">Nullam sapien elit, dignissim eu viverra et, scelerisque et felis. Aliquam egestas dui elit, quis tincidunt lacus aliquam et. Duis nulla velit, dignissim ut odio ac, eleifend luctus leo. Ut ac imperdiet velit. Aliquam semper ex in volutpat rutrum.</p>
+            <div class="testimonial-author">
+              <img src="./Image (33).png" alt="Esther Howard" class="author-avatar">
+              <div>
+                <div class="author-name">Esther Howard</div>
+                <div class="author-role">Fashion Designer</div>
+              </div>
+            </div>
+            <div class="quote-icon">"</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Recently Added -->
+    <section class="products-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Recently Added</h2>
+          <span class="see-all" onclick="showPage('shop')">See All &rarr;</span>
+        </div>
+        <div class="products-grid">
+
+          <div class="product-card" onclick="openProduct(0)">
+            <div class="product-badge new">New</div>
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)">
+              <i class="far fa-heart"></i>
+            </button>
+            <div class="product-image">
+              <img src="./Image (20).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(0)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(1)">
+            <div class="product-badge sale">Sales</div>
+            <div class="product-image" style="background:#fce4ec">
+              <img src="./Image (21).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div><span class="product-price">$20</span><span class="product-price-old">$40</span></div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(1)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(2)">
+            <div class="product-image" style="background:#fff3e0">
+              <img src="./Image (22).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(2)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="openProduct(3)">
+            <div class="product-image" style="background:#f5f0eb">
+              <img src="./Image (23).png" alt="Library Stool Chair">
+            </div>
+            <div class="product-info">
+              <div class="info-left">
+                <div class="product-title">Library Stool Chair</div>
+                <div class="product-price">$20</div>
+              </div>
+              <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(3)">
+                <i class="fas fa-shopping-cart"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /homePage -->
+
+  <!-- ==================== SHOP PAGE ==================== -->
+  <div id="shopPage" class="page">
+    <div class="container">
+      <h2 class="page-title">All Products</h2>
+      <div class="products-grid" id="shopProducts"></div>
+      <section class="instagram-section">
+        <h2>Follow Products And Discounts On Instagram</h2>
+        <div class="email-subscribe">
+          <input type="email" placeholder="Email Address...">
+          <button>Submit</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== CART PAGE ==================== -->
+  <div id="cartPage" class="page">
+    <div class="container">
+      <h2 class="page-title">Bag</h2>
+      <div id="cartContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT DETAIL ==================== -->
+  <div id="productPage" class="page">
+    <div class="container">
+      <div id="productDetailContent"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"><i class="fas fa-box"></i></div>
+          <span>Comforty</span>
+        </div>
+        <p>Vivamus tristique odio sit amet velit semper, eu posuere turpis interdum. Cras egestas purus.</p>
+        <div class="social-icons">
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-youtube"></i>
+        </div>
+      </div>
+
+      <div>
+        <h4>Category</h4>
+        <ul>
+          <li>Sofa</li>
+          <li>Armchair</li>
+          <li>Wing Chair</li>
+          <li>Desk Chair</li>
+          <li>Wooden Chair</li>
+          <li>Park Bench</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li>Help &amp; Support</li>
+          <li>Terms &amp; Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Help</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Newsletter</h4>
+        <p>Nullam tincidunt erat enim.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email">
+          <button>Subscribe</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2024 Comforty &mdash; Designed by <strong>Zakirsoft</strong></p>
+      <div class="payments">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
